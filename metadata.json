@@ -1,0 +1,6 @@
+{
+  "name": "Korsak Autobody",
+  "description": "Precision autobody repair studio, OEM & carbon parts storefront, custom catalog pricing manager, and service booking platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

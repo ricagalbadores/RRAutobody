@@ -1,0 +1,1233 @@
+{
+  "entities": {
+    "SiteOwnersConfig": {
+      "title": "SiteOwnersConfig",
+      "description": "Authorized three platform owner/admin emails (primary owner plus co-owner #2 and admin #3).",
+      "type": "object",
+      "properties": {
+        "primaryEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "secondaryEmail": { "type": "string", "maxLength": 120 },
+        "tertiaryEmail": { "type": "string", "maxLength": 120 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["primaryEmail", "secondaryEmail", "updatedBy", "updatedAt"]
+    },
+    "PlatformCommerceConfig": {
+      "title": "PlatformCommerceConfig",
+      "description": "Platform-wide commission rates, categories, and global branding configurable only by the three owner admins.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "heroHeadline": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "minLength": 4, "maxLength": 360 },
+        "announcementBanner": { "type": "string", "maxLength": 200 },
+        "defaultCommissionPct": { "type": "number" },
+        "categoryRates": { "type": "object" },
+        "requireSellerApproval": { "type": "boolean" },
+        "featuredCategories": { "type": "array" },
+        "vipBookingCommissionPct": { "type": "number" },
+        "featuredServiceFeeUsd": { "type": "number" },
+        "sponsoredBusinessFeeUsd": { "type": "number" },
+        "premiumMembershipFeeUsd": { "type": "number" },
+        "payoutTermsNote": { "type": "string", "maxLength": 1500 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "platformName", "heroHeadline", "heroSubheadline", "announcementBanner",
+        "defaultCommissionPct", "categoryRates", "requireSellerApproval",
+        "featuredCategories", "updatedBy", "updatedAt"
+      ]
+    },
+    "ServiceCatalogRates": {
+      "title": "ServiceCatalogRates",
+      "description": "Owner-controlled official booking rates by category for Models and Photographers.",
+      "type": "object",
+      "properties": {
+        "modelRates": { "type": "object" },
+        "photographerRates": { "type": "object" },
+        "defaultModelRateUsd": { "type": "number" },
+        "defaultPhotographerRateUsd": { "type": "number" },
+        "priceUnitLabel": { "type": "string", "maxLength": 32 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "modelRates", "photographerRates", "defaultModelRateUsd",
+        "defaultPhotographerRateUsd", "priceUnitLabel", "updatedBy", "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private PII, seller verification status, Stripe Connect account metadata, and moderation state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 120 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "banned"] },
+        "sellerStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "stripeConnected": { "type": "boolean" },
+        "stripeAccountId": { "type": "string", "maxLength": 128 },
+        "squareConnected": { "type": "boolean" },
+        "squareAccountId": { "type": "string", "maxLength": 128 },
+        "squareEmail": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "email", "phone", "location", "accountStatus", "sellerStatus",
+        "stripeConnected", "stripeAccountId", "createdAt", "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public social and automotive business profile visible across feeds, stories, reels, search, and marketplace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "username": { "type": "string", "pattern": "^[a-z0-9_]{3,24}$", "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "accountType": {
+          "type": "string",
+          "enum": ["regular", "autobody_shop", "automotive_business", "mechanic", "seller", "enthusiast"]
+        },
+        "roles": { "type": "array" },
+        "location": { "type": "string", "maxLength": 120 },
+        "storefrontEnabled": { "type": "boolean" },
+        "avatarUrl": { "type": "string", "maxLength": 240 },
+        "coverUrl": { "type": "string", "maxLength": 240 },
+        "bio": { "type": "string", "maxLength": 320 },
+        "interests": { "type": "array" },
+        "isPrivate": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "verifiedBadge": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "businessName": { "type": "string", "maxLength": 80 },
+        "businessLocation": { "type": "string", "maxLength": 120 },
+        "businessPhone": { "type": "string", "maxLength": 32 },
+        "businessHours": { "type": "string", "maxLength": 100 },
+        "servicesOffered": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "username", "displayName", "accountType", "avatarUrl", "coverUrl",
+        "bio", "interests", "isPrivate", "isFeatured", "verifiedBadge",
+        "followersCount", "followingCount", "businessName", "businessLocation",
+        "businessPhone", "businessHours", "servicesOffered", "visibility",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follower/following relation between two user UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "maxLength": 24 },
+        "avatarUrl": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "avatarUrl", "createdAt"]
+    },
+    "BlockedUserEdge": {
+      "title": "BlockedUserEdge",
+      "description": "User block record stored privately under the blocking user.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "createdAt"]
+    },
+    "SavedPostEdge": {
+      "title": "SavedPostEdge",
+      "description": "Bookmark record stored privately under the user's savedPosts subcollection.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "SavedEventEdge": {
+      "title": "SavedEventEdge",
+      "description": "Saved event bookmark stored under the user's savedEvents subcollection.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "createdAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Automotive social feed post supporting up to 10 carousel photos, video, location, tags, and owner featuring.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorUsername": { "type": "string", "maxLength": 24 },
+        "authorAvatar": { "type": "string", "maxLength": 240 },
+        "authorAccountType": { "type": "string", "maxLength": 32 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "mediaUrls": { "type": "array" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video"] },
+        "vehicleTag": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "isFeatured": { "type": "boolean" },
+        "taggedUsers": { "type": "array" },
+        "taggedBrands": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "authorId", "authorName", "authorUsername", "authorAvatar",
+        "authorAccountType", "caption", "mediaUrls", "mediaType", "vehicleTag",
+        "taggedUsers", "taggedBrands", "hashtags", "likesCount",
+        "commentsCount", "sharesCount", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "EngagementLike": {
+      "title": "EngagementLike",
+      "description": "Unique user like document on a post, reel, showcase, or event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "SocialComment": {
+      "title": "SocialComment",
+      "description": "Comment or threaded reply on a social post, reel, showcase, or event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "targetId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "parentCommentId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorUsername": { "type": "string", "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "targetId", "parentCommentId", "authorId", "authorName",
+        "authorUsername", "text", "visibility", "createdAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour automotive photo or short video story.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorUsername": { "type": "string", "maxLength": 24 },
+        "authorAvatar": { "type": "string", "maxLength": 240 },
+        "mediaUrl": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "caption": { "type": "string", "maxLength": 180 },
+        "viewsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "authorId", "authorName", "authorUsername", "authorAvatar",
+        "mediaUrl", "mediaType", "caption", "viewsCount", "visibility",
+        "createdAt", "expiresAt"
+      ]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Viewer tracking record for a 24-hour story.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "maxLength": 24 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "viewedAt"]
+    },
+    "StoryReaction": {
+      "title": "StoryReaction",
+      "description": "Quick reaction recorded on a story.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "reaction": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "reaction", "createdAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Vertical short-form automotive video reel with optional linked product or service pricing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorUsername": { "type": "string", "maxLength": 24 },
+        "authorAvatar": { "type": "string", "maxLength": 240 },
+        "videoUrl": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "caption": { "type": "string", "minLength": 2, "maxLength": 280 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "hashtags": { "type": "array" },
+        "attachedType": { "type": "string", "enum": ["none", "marketplace", "vip_service", "storefront_item", "directory_service"] },
+        "attachedItemId": { "type": "string", "maxLength": 128 },
+        "attachedTitle": { "type": "string", "maxLength": 120 },
+        "attachedPrice": { "type": "number" },
+        "attachedProviderId": { "type": "string", "maxLength": 128 },
+        "attachedCategory": { "type": "string", "maxLength": 80 },
+        "isFeatured": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "authorId", "authorName", "authorUsername", "authorAvatar",
+        "videoUrl", "caption", "category", "hashtags", "likesCount",
+        "commentsCount", "sharesCount", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "UserStorefront": {
+      "title": "UserStorefront",
+      "description": "Personal business storefront and creative automotive/photography/modeling portfolio page.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "ownerUsername": { "type": "string", "maxLength": 24 },
+        "storefrontName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 240 },
+        "bannerUrl": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 600 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 120 },
+        "portfolioCategories": { "type": "array" },
+        "isFeatured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "ownerName", "ownerUsername", "storefrontName", "logoUrl", "bannerUrl",
+        "description", "contactEmail", "contactPhone", "location", "portfolioCategories",
+        "isFeatured", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "StorefrontItem": {
+      "title": "StorefrontItem",
+      "description": "Product, service listing, or before-and-after portfolio project inside a personal storefront.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "itemType": { "type": "string", "enum": ["product", "service", "project"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "price": { "type": "number" },
+        "imageUrls": { "type": "array" },
+        "beforeImageUrl": { "type": "string", "maxLength": 240 },
+        "afterImageUrl": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "ownerName", "itemType", "title", "description",
+        "category", "price", "imageUrls", "beforeImageUrl", "afterImageUrl",
+        "status", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "ServiceDirectoryProfile": {
+      "title": "ServiceDirectoryProfile",
+      "description": "Model or Photographer profile in Services Directory with owner-controlled booking rate.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 240 },
+        "roleType": { "type": "string", "enum": ["model", "photographer"] },
+        "categories": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 400 },
+        "experience": { "type": "string", "maxLength": 400 },
+        "location": { "type": "string", "maxLength": 120 },
+        "portfolioUrls": { "type": "array" },
+        "availability": { "type": "string", "enum": ["available", "limited", "booked"] },
+        "approvedPriceUsd": { "type": "number" },
+        "pricingApproved": { "type": "boolean" },
+        "ownerPricingNote": { "type": "string", "maxLength": 200 },
+        "priceUnit": { "type": "string", "maxLength": 32 },
+        "isFeatured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "username", "displayName", "avatarUrl", "roleType", "categories",
+        "bio", "experience", "location", "portfolioUrls", "availability",
+        "approvedPriceUsd", "pricingApproved", "ownerPricingNote", "priceUnit",
+        "isFeatured", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "DirectoryBookingRequest": {
+      "title": "DirectoryBookingRequest",
+      "description": "Model or photographer booking locked to owner-approved rate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "providerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "clientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "roleType": { "type": "string", "enum": ["model", "photographer"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "eventDate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "hours": { "type": "integer" },
+        "hourlyRateUsd": { "type": "number" },
+        "agreedPriceUsd": { "type": "number" },
+        "commissionPct": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "providerEarnings": { "type": "number" },
+        "paymentProvider": { "type": "string", "enum": ["square", "square_ledger"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "refunded"] },
+        "receiptNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "receiptUrl": { "type": "string", "maxLength": 400 },
+        "squarePaymentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["requested", "accepted", "completed", "declined", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "providerUid", "providerName", "clientUid", "clientName",
+        "roleType", "category", "eventDate", "location", "notes",
+        "hours", "hourlyRateUsd", "agreedPriceUsd", "commissionPct", "platformFee",
+        "providerEarnings", "paymentProvider", "paymentStatus",
+        "receiptNumber", "receiptUrl", "squarePaymentId",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AutomotiveClub": {
+      "title": "AutomotiveClub",
+      "description": "User-created automotive or creator club with President/Vice President/Member hierarchy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 240 },
+        "coverUrl": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "isPrivate": { "type": "boolean" },
+        "presidentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "presidentName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "membersCount": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "name", "logoUrl", "coverUrl", "description", "category",
+        "location", "isPrivate", "presidentId", "presidentName", "membersCount",
+        "isFeatured", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "ClubMember": {
+      "title": "ClubMember",
+      "description": "Club roster member with role, custom title, and VP delegation permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "maxLength": 24 },
+        "avatarUrl": { "type": "string", "maxLength": 240 },
+        "role": { "type": "string", "enum": ["president", "vice_president", "member"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "vpCanApproveMembers": { "type": "boolean" },
+        "vpCanManageContent": { "type": "boolean" },
+        "vpCanCreateEvents": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "username", "avatarUrl", "role", "title",
+        "vpCanApproveMembers", "vpCanManageContent", "vpCanCreateEvents",
+        "joinedAt", "updatedAt"
+      ]
+    },
+    "ClubJoinRequest": {
+      "title": "ClubJoinRequest",
+      "description": "Membership join request for private automotive clubs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "maxLength": 24 },
+        "avatarUrl": { "type": "string", "maxLength": 240 },
+        "message": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "avatarUrl", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ClubPostItem": {
+      "title": "ClubPostItem",
+      "description": "Club post, official announcement, or gallery item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "clubId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorTitle": { "type": "string", "maxLength": 50 },
+        "postType": { "type": "string", "enum": ["post", "announcement", "gallery"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "imageUrls": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "clubId", "authorId", "authorName", "authorTitle", "postType",
+        "title", "body", "imageUrls", "visibility", "createdAt"
+      ]
+    },
+    "EventListing": {
+      "title": "EventListing",
+      "description": "Promotional car show, automotive meet, club gathering, or exhibition advertisement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "clubId": { "type": "string", "maxLength": 128 },
+        "organizerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "eventDate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 24 },
+        "endTime": { "type": "string", "maxLength": 24 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "contactInfo": { "type": "string", "maxLength": 120 },
+        "admissionPrice": { "type": "number" },
+        "registrationUrl": { "type": "string", "maxLength": 240 },
+        "flyerUrl": { "type": "string", "maxLength": 240 },
+        "mediaUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 240 },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "rsvpCount": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "creatorId", "creatorName", "clubId", "organizerName", "title",
+        "description", "category", "eventDate", "startTime", "endTime", "location",
+        "contactInfo", "admissionPrice", "registrationUrl", "flyerUrl", "mediaUrls",
+        "videoUrl", "likesCount", "commentsCount", "sharesCount", "rsvpCount",
+        "isFeatured", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "User RSVP or interest record on an event listing.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["interested", "going"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "status", "createdAt"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Automotive part, vehicle, or shop service listed by an approved seller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sellerUsername": { "type": "string", "maxLength": 24 },
+        "sellerAvatar": { "type": "string", "maxLength": 240 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "condition": { "type": "string", "enum": ["New", "Used", "Refurbished", "Service"] },
+        "price": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "imageUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 240 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "sold", "paused"] },
+        "isFeatured": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "sellerId", "sellerName", "sellerUsername", "sellerAvatar",
+        "title", "description", "category", "condition", "price", "stockQty",
+        "imageUrls", "videoUrl", "location", "status", "isFeatured",
+        "ratingAvg", "ratingCount", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "ListingReview": {
+      "title": "ListingReview",
+      "description": "Buyer rating and review on a marketplace listing or VIP service.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "listingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "listingId", "reviewerId", "reviewerName", "rating",
+        "comment", "visibility", "createdAt"
+      ]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Marketplace transaction with platform commission split and Stripe Connect metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 28 },
+        "listingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "listingTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "listingImage": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "quantity": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "grossAmount": { "type": "number" },
+        "commissionPct": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "sellerEarnings": { "type": "number" },
+        "paymentProvider": { "type": "string", "enum": ["square", "square_ledger", "stripe_connect", "platform_escrow"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "refunded", "disputed"] },
+        "fulfillmentStatus": {
+          "type": "string",
+          "enum": ["pending", "processing", "shipped", "completed", "cancelled", "refunded"]
+        },
+        "shippingAddress": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "disputeReason": { "type": "string", "maxLength": 400 },
+        "receiptNumber": { "type": "string", "maxLength": 40 },
+        "receiptUrl": { "type": "string", "maxLength": 400 },
+        "squarePaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "listingId", "listingTitle", "listingImage",
+        "category", "buyerId", "buyerName", "sellerId", "sellerName",
+        "quantity", "unitPrice", "grossAmount", "commissionPct", "platformFee",
+        "sellerEarnings", "paymentProvider", "paymentStatus", "fulfillmentStatus",
+        "shippingAddress", "notes", "disputeReason", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct or group conversation thread supporting read receipts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "isGroup": { "type": "boolean" },
+        "groupName": { "type": "string", "maxLength": 80 },
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "readBy": { "type": "object" },
+        "lastMessageText": { "type": "string", "maxLength": 240 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "isGroup", "groupName", "participantIds", "participantNames",
+        "readBy", "lastMessageText", "lastSenderId", "lastMessageAt",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message with optional media or shared marketplace listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "threadId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "mediaUrl": { "type": "string", "maxLength": 240 },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video"] },
+        "sharedListingId": { "type": "string", "maxLength": 128 },
+        "sharedListingTitle": { "type": "string", "maxLength": 120 },
+        "sharedListingPrice": { "type": "number" },
+        "sharedListingImage": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "threadId", "senderId", "senderName", "text", "mediaUrl",
+        "mediaType", "sharedListingId", "sharedListingTitle",
+        "sharedListingPrice", "sharedListingImage", "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Real-time user notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "follow", "like", "comment", "share", "message",
+            "story_reaction", "purchase", "inquiry", "sale", "review",
+            "announcement", "club", "event", "booking"
+          ]
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 240 },
+        "targetPath": { "type": "string", "maxLength": 120 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "recipientId", "actorId", "actorName", "type",
+        "title", "body", "targetPath", "read", "createdAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted moderation report reviewed exclusively by the two platform owners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetType": {
+          "type": "string",
+          "enum": [
+            "user", "post", "reel", "listing", "comment", "vip_service",
+            "vip_showcase", "club", "event", "storefront", "service_profile"
+          ]
+        },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "resolutionNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "reporterId", "reporterName", "targetType", "targetId",
+        "reason", "status", "resolutionNotes", "createdAt", "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide broadcast announcement published by one of the two website owners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "title", "message", "visibility", "createdAt"]
+    },
+    "ShopAdvertisement": {
+      "title": "ShopAdvertisement",
+      "description": "Shop promotion or sponsored automotive advertisement displayed on Home and VIP Customs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 280 },
+        "badgeLabel": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 240 },
+        "ctaLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "targetTab": {
+          "type": "string",
+          "enum": ["home", "marketplace", "vip_customs", "feed", "profile", "services", "clubs", "events"]
+        },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "isSponsored": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "businessName", "title", "subtitle", "badgeLabel",
+        "imageUrl", "ctaLabel", "targetTab", "targetId", "isSponsored",
+        "active", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "VipServiceListing": {
+      "title": "VipServiceListing",
+      "description": "Car Show & VIP Custom modification service offered by a verified shop or specialist.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "providerUsername": { "type": "string", "maxLength": 24 },
+        "providerAvatar": { "type": "string", "maxLength": 240 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Specialty Paint & Custom Artwork",
+            "Trunk Customization",
+            "VIP Car Interior Modifications",
+            "VIP Car Show Builds"
+          ]
+        },
+        "specialties": { "type": "array" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1400 },
+        "customizationOptions": { "type": "string", "maxLength": 600 },
+        "startingPrice": { "type": "number" },
+        "estimatedTime": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "imageUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 240 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "alcoholComplianceRequired": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isSponsored": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "providerId", "providerName", "providerUsername", "providerAvatar",
+        "category", "specialties", "title", "description", "customizationOptions",
+        "startingPrice", "estimatedTime", "imageUrls", "videoUrl", "location",
+        "alcoholComplianceRequired", "isFeatured", "isSponsored", "ratingAvg",
+        "ratingCount", "status", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "VipQuoteRequest": {
+      "title": "VipQuoteRequest",
+      "description": "Custom quote request and appointment booking for Car Show & VIP Customs with commission tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "selectedStyles": { "type": "array" },
+        "vehicleDetails": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "desiredModifications": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "customerPhotoUrls": { "type": "array" },
+        "estimatedBudget": { "type": "number" },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "alcoholComplianceAccepted": { "type": "boolean" },
+        "quotedPrice": { "type": "number" },
+        "vipCommissionPct": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "providerEarnings": { "type": "number" },
+        "providerNotes": { "type": "string", "maxLength": 600 },
+        "appointmentSlot": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "quoted", "booked", "completed", "declined", "cancelled"]
+        },
+        "paymentProvider": { "type": "string", "enum": ["square", "square_ledger"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid", "refunded"] },
+        "receiptNumber": { "type": "string", "maxLength": 40 },
+        "receiptUrl": { "type": "string", "maxLength": 400 },
+        "squarePaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "serviceId", "serviceTitle", "providerId", "providerName",
+        "customerId", "customerName", "category", "selectedStyles", "vehicleDetails",
+        "desiredModifications", "customerPhotoUrls", "estimatedBudget", "preferredDate",
+        "alcoholComplianceAccepted", "quotedPrice", "vipCommissionPct", "platformFee",
+        "providerEarnings", "providerNotes", "appointmentSlot", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "VipProjectShowcase": {
+      "title": "VipProjectShowcase",
+      "description": "Before-and-after custom VIP show build, trunk installation, luxury interior, or exotic paint project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "builderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "builderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "builderUsername": { "type": "string", "maxLength": 24 },
+        "builderAvatar": { "type": "string", "maxLength": 240 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "vehicleModel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "showcaseCategory": {
+          "type": "string",
+          "enum": [
+            "Before and after transformations",
+            "Most popular builds",
+            "Trending paint jobs",
+            "VIP interiors",
+            "Custom trunks",
+            "Award-winning show cars",
+            "Recently completed projects"
+          ]
+        },
+        "servicePillar": { "type": "string", "maxLength": 80 },
+        "beforeImageUrl": { "type": "string", "maxLength": 240 },
+        "afterImageUrl": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "galleryUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 240 },
+        "buildSpecs": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "awardTitle": { "type": "string", "maxLength": 120 },
+        "isAwardWinner": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "builderId", "builderName", "builderUsername", "builderAvatar",
+        "title", "vehicleModel", "showcaseCategory", "servicePillar", "beforeImageUrl",
+        "afterImageUrl", "galleryUrls", "videoUrl", "buildSpecs", "awardTitle",
+        "isAwardWinner", "likesCount", "commentsCount", "sharesCount",
+        "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "SavedShowcaseEdge": {
+      "title": "SavedShowcaseEdge",
+      "description": "VIP project showcase saved by a user.",
+      "type": "object",
+      "properties": {
+        "showcaseId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["showcaseId", "createdAt"]
+    },
+    "VipBusinessMembership": {
+      "title": "VipBusinessMembership",
+      "description": "Sponsored business and premium VIP membership status managed by the two platform owners.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "membershipTier": { "type": "string", "enum": ["standard", "pro_vip"] },
+        "isSponsoredBusiness": { "type": "boolean" },
+        "monthlyFeeUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "active", "cancelled"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "businessName", "membershipTier", "isSponsoredBusiness",
+        "monthlyFeeUsd", "status", "updatedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminCopyRecord": {
+      "title": "AdminCopyRecord",
+      "description": "Immutable admin ledger copy of all services, listings, Square orders, bookings, receipts, and 10% app developer fees.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recordType": { "type": "string", "enum": ["service", "order"] },
+        "sourceCollection": {
+          "type": "string",
+          "enum": [
+            "marketplaceListings", "vipServices", "storefrontItems",
+            "serviceDirectoryProfiles", "marketplaceOrders", "directoryBookings", "vipQuotes"
+          ]
+        },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "providerUid": { "type": "string", "maxLength": 128 },
+        "providerName": { "type": "string", "maxLength": 80 },
+        "grossAmount": { "type": "number" },
+        "commissionPct": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "paymentProvider": { "type": "string", "enum": ["square", "square_ledger", "none"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "refunded", "n_a"] },
+        "receiptNumber": { "type": "string", "maxLength": 40 },
+        "receiptUrl": { "type": "string", "maxLength": 400 },
+        "squarePaymentId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "recordType", "sourceCollection", "sourceId", "title",
+        "actorUid", "actorName", "providerUid", "providerName",
+        "grossAmount", "commissionPct", "platformFee", "netAmount",
+        "paymentProvider", "paymentStatus", "receiptNumber", "receiptUrl",
+        "squarePaymentId", "summary", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/siteConfig/owners": {
+      "schema": { "$ref": "#/entities/SiteOwnersConfig" },
+      "description": "Three authorized platform owner/admin email assignments."
+    },
+    "/platformConfig/commerce": {
+      "schema": { "$ref": "#/entities/PlatformCommerceConfig" },
+      "description": "Platform commission rates, categories, and global storefront copy editable only by the three owner admins."
+    },
+    "/serviceCatalogRates/official": {
+      "schema": { "$ref": "#/entities/ServiceCatalogRates" },
+      "description": "Owner-controlled official service booking pricing for Models and Photographers."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private user PII, seller approval status, and account suspension status."
+    },
+    "/users/{uid}/following/{targetUid}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Accounts followed by this user."
+    },
+    "/users/{uid}/blocked/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUserEdge" },
+      "description": "Blocked user IDs managed privately by the user."
+    },
+    "/users/{uid}/savedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPostEdge" },
+      "description": "Posts bookmarked privately by the user."
+    },
+    "/users/{uid}/savedShowcases/{showcaseId}": {
+      "schema": { "$ref": "#/entities/SavedShowcaseEdge" },
+      "description": "VIP project showcases saved privately by the user."
+    },
+    "/users/{uid}/savedEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SavedEventEdge" },
+      "description": "Events saved privately by the user."
+    },
+    "/publicProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public social & business profiles."
+    },
+    "/publicProfiles/{uid}/followers/{followerUid}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Follower accounts for a profile."
+    },
+    "/userStorefronts/{uid}": {
+      "schema": { "$ref": "#/entities/UserStorefront" },
+      "description": "Personal storefronts and creative portfolios."
+    },
+    "/storefrontItems/{itemId}": {
+      "schema": { "$ref": "#/entities/StorefrontItem" },
+      "description": "Products, services, and portfolio projects within personal storefronts."
+    },
+    "/serviceDirectoryProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/ServiceDirectoryProfile" },
+      "description": "Model and Photographer directory listings with centralized owner-locked pricing."
+    },
+    "/directoryBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/DirectoryBookingRequest" },
+      "description": "Model and Photographer booking requests locked to owner-approved rates."
+    },
+    "/clubs/{clubId}": {
+      "schema": { "$ref": "#/entities/AutomotiveClub" },
+      "description": "Automotive and creative clubs."
+    },
+    "/clubs/{clubId}/members/{uid}": {
+      "schema": { "$ref": "#/entities/ClubMember" },
+      "description": "Club members with President/Vice President/Member roles and custom titles."
+    },
+    "/clubs/{clubId}/joinRequests/{uid}": {
+      "schema": { "$ref": "#/entities/ClubJoinRequest" },
+      "description": "Private club membership join requests."
+    },
+    "/clubs/{clubId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ClubPostItem" },
+      "description": "Club feed posts, announcements, and photo galleries."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/EventListing" },
+      "description": "Car shows, automotive meets, club events, and event advertisements."
+    },
+    "/events/{eventId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/EngagementLike" },
+      "description": "Unique likes on events."
+    },
+    "/events/{eventId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments on events."
+    },
+    "/events/{eventId}/rsvps/{uid}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Event RSVPs and interest registrations."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Automotive social feed posts."
+    },
+    "/posts/{postId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/EngagementLike" },
+      "description": "Unique likes on social posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments and replies on social posts."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour expiring stories."
+    },
+    "/stories/{storyId}/views/{uid}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Viewer tracking for story authors."
+    },
+    "/stories/{storyId}/reactions/{uid}": {
+      "schema": { "$ref": "#/entities/StoryReaction" },
+      "description": "Emoji reactions on stories."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Vertical short-form automotive video reels with attached product/service pricing."
+    },
+    "/reels/{reelId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/EngagementLike" },
+      "description": "Unique likes on reels."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments on reels."
+    },
+    "/marketplaceListings/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Automotive marketplace parts, vehicles, and services."
+    },
+    "/marketplaceListings/{listingId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ListingReview" },
+      "description": "Buyer ratings and reviews on marketplace listings."
+    },
+    "/marketplaceOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Completed marketplace purchases, commission splits, and disputes."
+    },
+    "/chatThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct and group chat threads with read receipts, readable by thread participants and owner admins."
+    },
+    "/chatThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside direct or group threads, readable by thread participants and owner admins."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Private real-time user notifications, readable by recipient and owner admins."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Content and user moderation reports reviewed by the three owner admins."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global announcements issued by platform owners."
+    },
+    "/shopAds/{adId}": {
+      "schema": { "$ref": "#/entities/ShopAdvertisement" },
+      "description": "R&R AUTOBODY advertisements and sponsored business promos."
+    },
+    "/vipServices/{serviceId}": {
+      "schema": { "$ref": "#/entities/VipServiceListing" },
+      "description": "Car Show & VIP Customs modification services (created, edited, and deleted exclusively by Owner Admins)."
+    },
+    "/vipServices/{serviceId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ListingReview" },
+      "description": "Customer reviews for VIP custom services."
+    },
+    "/vipQuotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/VipQuoteRequest" },
+      "description": "Custom quote requests and booked VIP custom appointments."
+    },
+    "/vipShowcases/{showcaseId}": {
+      "schema": { "$ref": "#/entities/VipProjectShowcase" },
+      "description": "Custom before-and-after project showcases (created, edited, and deleted exclusively by Owner Admins)."
+    },
+    "/vipShowcases/{showcaseId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/EngagementLike" },
+      "description": "Unique likes on VIP project showcases."
+    },
+    "/vipShowcases/{showcaseId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments on VIP project showcases."
+    },
+    "/vipMemberships/{uid}": {
+      "schema": { "$ref": "#/entities/VipBusinessMembership" },
+      "description": "Premium business memberships and sponsored business flags."
+    },
+    "/adminCopies/{copyId}": {
+      "schema": { "$ref": "#/entities/AdminCopyRecord" },
+      "description": "Admin-only copy ledger of all services, Square payments, receipts, and 10% app developer fees."
+    }
+  }
+}
